@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>EDOM Autofill</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f6f7;
+    --border: #dcdfe4;
+    --border-strong: #b9c0c8;
+    --text: #14181f;
+    --label: #3b4450;
+    --muted: #5b6470;
+    --accent: #146c43;
+    --accent-hover: #0f5434;
+    --danger: #b42318;
+    --danger-hover: #8f1c13;
+  }
+  * { box-sizing: border-box; }
+  body { width: 340px; margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  #status { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  #status[data-running="1"] { color: var(--accent); font-weight: 600; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label, .label { display: block; margin: 12px 0 5px; font-size: 12px; font-weight: 600; color: var(--label); }
+  .fields label { margin-top: 0; }
+  select { width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+  select:hover { border-color: var(--border-strong); }
+  select:active { border-color: var(--accent); }
+  select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .list { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 1fr 140px; gap: 8px; align-items: center; padding: 7px 10px; }
+  .row + .row { border-top: 1px solid #eceef1; }
+  .row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+  .row select { height: 29px; font-size: 12px; }
+  .done { color: var(--accent); font-weight: 600; font-size: 12px; text-align: right; }
+  .hint { margin: 0; padding: 10px; border: 1px dashed var(--border); border-radius: 6px; color: var(--muted); font-size: 12px; }
+  #log { padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--label); font: 11px/1.5 ui-monospace, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button { width: 100%; height: 38px; margin-top: 16px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; }
+  button:hover { background: var(--accent-hover); }
+  button:active { filter: brightness(0.92); }
+  button.stop { background: var(--danger); }
+  button.stop:hover { background: var(--danger-hover); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>EDOM Autofill</h1>
+    <span id="status"></span>
+  </header>
+  <div class="fields">
+    <div>
+      <label for="default">Nilai default</label>
+      <select id="default"></select>
+    </div>
+    <div>
+      <label for="delay">Jeda</label>
+      <select id="delay">
+        <option value="cepat">Cepat</option>
+        <option value="normal">Normal</option>
+        <option value="lambat">Lambat</option>
+      </select>
+    </div>
+  </div>
+  <div id="lecturers"></div>
+  <label for="log">Log proses</label>
+  <div id="log" role="status" aria-live="polite"></div>
+  <button id="toggle"></button>
+  <script src="popup.js"></script>
+</body>
+</html>

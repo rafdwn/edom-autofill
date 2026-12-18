@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "EDOM Autofill",
+  "version": "0.1.0",
+  "description": "Mengisi kuisioner EDOM SPIRIT Academia PNJ secara otomatis.",
+  "permissions": ["storage", "notifications", "tabs", "scripting"],
+  "host_permissions": ["https://academia.pnj.ac.id/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "EDOM Autofill" },
+  "icons": { "16": "icon128.png", "48": "icon128.png", "128": "icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://academia.pnj.ac.id/dashboard/perkuliahan/isian-kuisioner-edom*"],
+      "js": ["content.js"]
+    }
+  ]
+}
